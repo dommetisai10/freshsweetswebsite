@@ -1,0 +1,765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Fresh Sweets — Taste the Tradition</title>
+<meta name="description" content="Premium homemade Indian sweets delivered fresh. Order online via WhatsApp."/>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/aos@2.3.4/dist/aos.css" />
+<style>
+:root{
+  --gold:#ffb627;
+  --gold-deep:#ff8c00;
+  --brown:#3d1a2e;
+  --brown-soft:#6b3954;
+  --cream:#fff8ef;
+  --red:#e91e63;
+  --pink:#ff4d8d;
+  --emerald:#2d9d6f;
+  --rose:#ff6f61;
+  --purple:#7e3ff2;
+  --shadow-soft:0 10px 30px rgba(61,26,46,.14);
+  --shadow-deep:0 20px 50px rgba(61,26,46,.28);
+  --radius:18px;
+  --transition:all .35s cubic-bezier(.4,0,.2,1);
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Poppins',sans-serif;}
+html{scroll-behavior:smooth;}
+body{background:var(--cream);color:var(--brown);overflow-x:hidden;animation:pageFade .8s ease both;}
+@keyframes pageFade{from{opacity:0}to{opacity:1}}
+h1,h2,h3{font-family:'Playfair Display',serif;color:var(--brown);}
+img{max-width:100%;display:block;}
+a{text-decoration:none;color:inherit;}
+.container{max-width:1240px;margin:0 auto;padding:0 24px;}
+
+/* NAVBAR */
+.navbar{
+  position:fixed;top:0;left:0;right:0;z-index:1000;
+  background:rgba(255,247,240,.85);
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  padding:18px 0;transition:var(--transition);
+  border-bottom:1px solid transparent;
+  animation:slideDown .7s ease both;
+}
+@keyframes slideDown{from{transform:translateY(-100%);opacity:0}to{transform:translateY(0);opacity:1}}
+.navbar.scrolled{padding:10px 0;background:rgba(255,247,240,.95);box-shadow:var(--shadow-soft);border-bottom-color:rgba(244,196,48,.3);}
+.nav-wrap{display:flex;align-items:center;justify-content:space-between;}
+.logo{font-family:'Playfair Display',serif;font-size:1.6rem;font-weight:800;color:var(--brown);display:flex;align-items:center;gap:8px;}
+.logo span{color:var(--red);}
+.nav-links{display:flex;gap:36px;list-style:none;}
+.nav-links a{font-weight:500;position:relative;transition:var(--transition);}
+.nav-links a::after{content:'';position:absolute;left:0;bottom:-6px;width:0;height:2px;background:var(--gold);transition:var(--transition);}
+.nav-links a:hover{color:var(--red);}
+.nav-links a:hover::after{width:100%;}
+.nav-right{display:flex;align-items:center;gap:18px;}
+.cart-btn{
+  position:relative;background:var(--brown);color:var(--cream);
+  border:none;width:46px;height:46px;border-radius:50%;cursor:pointer;
+  font-size:1.2rem;transition:var(--transition);box-shadow:var(--shadow-soft);
+}
+.cart-btn:hover{background:var(--red);transform:scale(1.08) rotate(-6deg);box-shadow:0 0 25px rgba(230,57,70,.5);}
+.cart-count{
+  position:absolute;top:-6px;right:-6px;background:var(--gold);color:var(--brown);
+  width:22px;height:22px;border-radius:50%;font-size:.75rem;font-weight:700;
+  display:flex;align-items:center;justify-content:center;border:2px solid var(--cream);
+}
+.hamburger{display:none;flex-direction:column;gap:5px;background:none;border:none;cursor:pointer;}
+.hamburger span{width:26px;height:3px;background:var(--brown);border-radius:2px;transition:var(--transition);}
+.hamburger.active span:nth-child(1){transform:translateY(8px) rotate(45deg);}
+.hamburger.active span:nth-child(2){opacity:0;}
+.hamburger.active span:nth-child(3){transform:translateY(-8px) rotate(-45deg);}
+
+/* HERO */
+.hero{
+  min-height:100vh;position:relative;display:flex;align-items:center;overflow:hidden;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255,77,141,.55), transparent 45%),
+    radial-gradient(circle at 80% 20%, rgba(255,182,39,.55), transparent 45%),
+    radial-gradient(circle at 60% 85%, rgba(126,63,242,.45), transparent 50%),
+    linear-gradient(135deg,#3d1a2e 0%,#6b1e4a 50%,#c1272d 100%);
+  background-size:200% 200%;
+  animation:bgShift 15s ease infinite;
+  color:var(--cream);padding:120px 0 80px;
+}
+@keyframes bgShift{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%, transparent 0%, rgba(0,0,0,.25) 100%);
+  pointer-events:none;
+}
+.hero-float{position:absolute;font-size:3rem;opacity:.85;animation:floatSweet 6s ease-in-out infinite;filter:drop-shadow(0 6px 16px rgba(0,0,0,.3));}
+.hero-float:nth-child(1){top:18%;left:8%;animation-delay:0s;}
+.hero-float:nth-child(2){top:65%;left:12%;animation-delay:1.2s;font-size:2.4rem;}
+.hero-float:nth-child(3){top:25%;right:18%;animation-delay:2.4s;font-size:2.6rem;}
+.hero-float:nth-child(4){bottom:18%;right:25%;animation-delay:3.6s;font-size:2.2rem;}
+@keyframes floatSweet{0%,100%{transform:translateY(0) rotate(-6deg);}50%{transform:translateY(-22px) rotate(6deg);}}
+.hero-content{max-width:720px;position:relative;z-index:2;animation:slideInLeft 1s ease both;}
+@keyframes slideInLeft{from{opacity:0;transform:translateX(-60px)}to{opacity:1;transform:translateX(0)}}
+.hero h1{font-size:clamp(2.6rem,6vw,5.2rem);color:var(--cream);line-height:1.05;margin-bottom:18px;text-shadow:0 4px 30px rgba(0,0,0,.3);}
+.hero h1 span{background:linear-gradient(135deg,#ffd86b,#ffb627,#ff6f61);-webkit-background-clip:text;background-clip:text;color:transparent;display:block;animation:gradientText 4s ease infinite;background-size:200% auto;}
+@keyframes gradientText{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.hero p{font-size:1.2rem;margin-bottom:32px;opacity:.95;max-width:540px;}
+.hero-btns{display:flex;gap:16px;flex-wrap:wrap;}
+.btn{
+  position:relative;overflow:hidden;padding:14px 32px;border:none;border-radius:50px;
+  font-size:1rem;font-weight:600;cursor:pointer;transition:var(--transition);
+  display:inline-flex;align-items:center;gap:8px;font-family:inherit;
+}
+.btn-primary{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:#fff;box-shadow:0 8px 24px rgba(255,140,0,.5);}
+.btn-primary:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 0 40px rgba(255,182,39,.8);}
+.btn-outline{background:rgba(255,255,255,.1);border:2px solid var(--cream);color:var(--cream);backdrop-filter:blur(8px);}
+.btn-outline:hover{background:var(--cream);color:var(--brown);}
+.ripple{position:absolute;border-radius:50%;background:rgba(255,255,255,.5);transform:scale(0);animation:ripple .6s linear;pointer-events:none;}
+@keyframes ripple{to{transform:scale(4);opacity:0;}}
+.offer-badge{
+  position:absolute;top:130px;right:6%;z-index:2;
+  background:linear-gradient(135deg,#ff4d8d,#e91e63);color:#fff;
+  padding:22px 28px;border-radius:50%;width:150px;height:150px;
+  display:flex;align-items:center;justify-content:center;text-align:center;
+  font-weight:700;font-size:.92rem;box-shadow:0 10px 30px rgba(233,30,99,.5);
+  animation:pulse 2s infinite, spinSlow 18s linear infinite;
+}
+@keyframes spinSlow{from{transform:rotate(-12deg)}to{transform:rotate(348deg)}}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(255,77,141,.7);}
+  70%{box-shadow:0 0 0 30px rgba(255,77,141,0);}
+  100%{box-shadow:0 0 0 0 rgba(255,77,141,0);}
+}
+
+/* FEATURES BAR */
+.features{padding:70px 0;background:#fff;}
+.features-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:30px;}
+.feature{text-align:center;padding:20px;transition:var(--transition);}
+.feature:hover{transform:translateY(-6px);}
+.feature-icon{font-size:2.8rem;margin-bottom:14px;display:inline-block;background:linear-gradient(135deg,var(--gold),var(--red));-webkit-background-clip:text;background-clip:text;color:transparent;}
+.feature h4{font-family:'Poppins',sans-serif;font-weight:600;margin-bottom:6px;}
+.feature p{color:var(--brown-soft);font-size:.9rem;}
+
+/* SECTION HEADER */
+.section{padding:90px 0;}
+.section-head{text-align:center;margin-bottom:50px;}
+.section-head .eyebrow{color:var(--red);font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:.85rem;margin-bottom:10px;display:inline-block;}
+.section-head h2{font-size:clamp(2rem,3.5vw,2.8rem);margin-bottom:12px;}
+.section-head p{color:var(--brown-soft);max-width:600px;margin:0 auto;}
+
+/* FILTERS */
+.filters{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-bottom:40px;}
+.filter-btn{
+  background:#fff;border:2px solid transparent;color:var(--brown);
+  padding:10px 22px;border-radius:50px;cursor:pointer;font-weight:500;
+  transition:var(--transition);box-shadow:var(--shadow-soft);font-family:inherit;
+}
+.filter-btn:hover{border-color:var(--gold);}
+.filter-btn.active{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--brown);border-color:transparent;box-shadow:0 8px 20px rgba(244,196,48,.4);}
+
+/* PRODUCTS */
+.products{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:30px;}
+.product{
+  background:#fff;border-radius:var(--radius);overflow:hidden;
+  box-shadow:var(--shadow-soft);transition:var(--transition);
+  display:flex;flex-direction:column;
+}
+.product:hover{transform:translateY(-10px);box-shadow:var(--shadow-deep);}
+.product-img{height:220px;overflow:hidden;position:relative;}
+.product-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s ease;}
+.product:hover .product-img img{transform:scale(1.15);}
+.tag{position:absolute;top:12px;left:12px;background:rgba(59,42,32,.85);color:var(--cream);padding:5px 12px;border-radius:50px;font-size:.72rem;text-transform:uppercase;letter-spacing:1px;font-weight:600;backdrop-filter:blur(8px);}
+.product-body{padding:20px;display:flex;flex-direction:column;flex:1;}
+.product-body h3{font-size:1.25rem;margin-bottom:6px;}
+.product-body .desc{font-size:.88rem;color:var(--brown-soft);margin-bottom:14px;flex:1;}
+.price-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px;}
+.price{font-size:1.4rem;font-weight:700;color:var(--red);}
+.qty{display:flex;align-items:center;gap:8px;background:var(--cream);border-radius:50px;padding:4px;}
+.qty button{width:28px;height:28px;border-radius:50%;border:none;background:var(--brown);color:#fff;cursor:pointer;font-weight:700;transition:var(--transition);}
+.qty button:hover{background:var(--red);}
+.qty span{min-width:20px;text-align:center;font-weight:600;}
+.add-btn{
+  width:100%;padding:12px;border:none;border-radius:50px;cursor:pointer;
+  background:var(--brown);color:var(--cream);font-weight:600;
+  transition:var(--transition);font-family:inherit;position:relative;overflow:hidden;
+}
+.add-btn:hover{background:linear-gradient(135deg,var(--gold),var(--gold-deep));color:var(--brown);box-shadow:0 0 25px rgba(244,196,48,.5);}
+
+/* TESTIMONIALS */
+.testimonials{background:linear-gradient(135deg,#fff7f0,#ffe9d6);}
+.t-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:30px;}
+.t-card{background:#fff;border-radius:var(--radius);padding:30px;box-shadow:var(--shadow-soft);transition:var(--transition);}
+.t-card:hover{transform:scale(1.03);box-shadow:var(--shadow-deep);}
+.stars{color:var(--gold);margin-bottom:14px;font-size:1.1rem;}
+.t-text{font-style:italic;color:var(--brown-soft);margin-bottom:20px;line-height:1.6;}
+.t-user{display:flex;align-items:center;gap:12px;}
+.t-user img{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2px solid var(--gold);}
+.t-user h5{font-family:'Poppins',sans-serif;font-weight:600;}
+.t-user span{font-size:.82rem;color:var(--brown-soft);}
+
+/* CTA */
+.cta{
+  position:relative;padding:120px 0;text-align:center;color:#fff;
+  background:linear-gradient(135deg,rgba(59,42,32,.85),rgba(230,57,70,.7)),
+    url('https://images.unsplash.com/photo-1571115764595-644a1f56a55c?auto=format&fit=crop&w=1600&q=80') center/cover fixed;
+}
+.cta h2{color:#fff;font-size:clamp(2rem,4vw,3.4rem);margin-bottom:16px;}
+.cta p{font-size:1.15rem;margin-bottom:30px;opacity:.95;}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;}
+.about-img{border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-deep);}
+.about-img img{transition:transform .6s ease;}
+.about-img:hover img{transform:scale(1.08);}
+.about-text h2{margin-bottom:18px;}
+.about-text p{color:var(--brown-soft);line-height:1.8;margin-bottom:16px;}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+.contact-info{background:var(--brown);color:var(--cream);padding:40px;border-radius:var(--radius);}
+.contact-info h3{color:var(--gold);margin-bottom:20px;}
+.contact-info p{margin-bottom:14px;display:flex;align-items:center;gap:12px;}
+.contact-form{background:#fff;padding:40px;border-radius:var(--radius);box-shadow:var(--shadow-soft);}
+.field{margin-bottom:18px;}
+.field label{display:block;margin-bottom:6px;font-weight:500;font-size:.9rem;}
+.field input,.field textarea,.field select{
+  width:100%;padding:12px 16px;border:2px solid #eee;border-radius:12px;
+  font-family:inherit;font-size:.95rem;transition:var(--transition);background:#fafafa;
+}
+.field input:focus,.field textarea:focus,.field select:focus{
+  outline:none;border-color:var(--gold);background:#fff;
+  box-shadow:0 0 0 4px rgba(244,196,48,.15);
+}
+
+/* FOOTER */
+footer{background:var(--brown);color:var(--cream);padding:60px 0 20px;}
+.foot-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:40px;margin-bottom:40px;}
+.foot-grid h4{color:var(--gold);margin-bottom:18px;font-family:'Poppins',sans-serif;font-weight:600;}
+.foot-grid p,.foot-grid a{color:rgba(255,247,240,.75);font-size:.92rem;line-height:1.9;display:block;transition:var(--transition);}
+.foot-grid a:hover{color:var(--gold);padding-left:6px;}
+.foot-bottom{border-top:1px solid rgba(255,247,240,.1);padding-top:20px;text-align:center;font-size:.85rem;color:rgba(255,247,240,.6);}
+
+/* CART MODAL */
+.modal-overlay{
+  position:fixed;inset:0;background:rgba(59,42,32,.6);backdrop-filter:blur(6px);
+  z-index:2000;display:none;align-items:flex-end;justify-content:center;
+}
+.modal-overlay.active{display:flex;animation:fadeIn .3s ease;}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.modal{
+  background:#fff;width:100%;max-width:520px;max-height:85vh;
+  border-radius:24px 24px 0 0;padding:30px;overflow-y:auto;
+  animation:slideUp .4s cubic-bezier(.4,0,.2,1);
+}
+@media(min-width:600px){.modal{border-radius:24px;margin-bottom:30px;}}
+@keyframes slideUp{from{transform:translateY(100%)}to{transform:translateY(0)}}
+.modal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px;}
+.modal-head h3{font-size:1.6rem;}
+.close-btn{background:none;border:none;font-size:1.6rem;cursor:pointer;color:var(--brown);transition:var(--transition);}
+.close-btn:hover{transform:rotate(90deg);color:var(--red);}
+.cart-item{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid #f0e6dc;}
+.cart-item img{width:60px;height:60px;border-radius:12px;object-fit:cover;}
+.cart-item-info{flex:1;}
+.cart-item-info h5{font-family:'Poppins',sans-serif;font-weight:600;margin-bottom:4px;}
+.cart-item-info small{color:var(--brown-soft);}
+.cart-item-price{font-weight:700;color:var(--red);}
+.remove-x{background:none;border:none;color:var(--red);cursor:pointer;font-size:1.1rem;}
+.cart-total{display:flex;justify-content:space-between;align-items:center;padding:18px 0;font-size:1.2rem;font-weight:700;border-top:2px solid var(--brown);margin-top:10px;}
+.empty-cart{text-align:center;padding:40px 20px;color:var(--brown-soft);}
+
+/* WHATSAPP FLOAT */
+.wa-float{
+  position:fixed;bottom:25px;right:25px;width:60px;height:60px;
+  background:#25D366;color:#fff;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;font-size:1.8rem;
+  box-shadow:0 8px 25px rgba(37,211,102,.5);z-index:999;
+  animation:pulse-wa 2s infinite;transition:var(--transition);
+}
+.wa-float:hover{transform:scale(1.1);}
+@keyframes pulse-wa{
+  0%{box-shadow:0 0 0 0 rgba(37,211,102,.6);}
+  70%{box-shadow:0 0 0 20px rgba(37,211,102,0);}
+  100%{box-shadow:0 0 0 0 rgba(37,211,102,0);}
+}
+
+/* TOAST */
+.toast{
+  position:fixed;top:100px;right:25px;background:var(--brown);color:#fff;
+  padding:14px 22px;border-radius:12px;box-shadow:var(--shadow-deep);
+  transform:translateX(120%);transition:transform .4s ease;z-index:3000;
+  display:flex;align-items:center;gap:10px;
+}
+.toast.show{transform:translateX(0);}
+.toast.error{background:var(--red);}
+
+/* RESPONSIVE */
+@media(max-width:860px){
+  .nav-links{
+    position:fixed;top:70px;left:0;right:0;background:var(--cream);
+    flex-direction:column;padding:30px;gap:20px;
+    transform:translateY(-150%);transition:transform .4s ease;
+    box-shadow:var(--shadow-soft);
+  }
+  .nav-links.open{transform:translateY(0);}
+  .hamburger{display:flex;}
+  .about-grid,.contact-wrap{grid-template-columns:1fr;gap:30px;}
+  .foot-grid{grid-template-columns:1fr;}
+  .offer-badge{width:110px;height:110px;font-size:.75rem;top:90px;right:5%;padding:14px;}
+  .section{padding:60px 0;}
+}
+/* UPI NOTICE */
+.upi-notice{
+  margin-top:10px;padding:12px 14px;border-radius:12px;
+  background:linear-gradient(135deg,rgba(193,39,45,.08),rgba(232,176,89,.12));
+  border:1px dashed var(--red);color:var(--red);font-size:.85rem;font-weight:600;
+  display:none;animation:shake .5s ease, fadeInUp .4s ease;
+}
+.upi-notice.show{display:block;}
+@keyframes shake{
+  0%,100%{transform:translateX(0);}
+  20%,60%{transform:translateX(-6px);}
+  40%,80%{transform:translateX(6px);}
+}
+@keyframes fadeInUp{from{opacity:0;transform:translateY(8px);}to{opacity:1;transform:translateY(0);}}
+@keyframes floatY{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+.product{animation:fadeInUp .6s ease both;}
+.product:hover .product-img img{transform:scale(1.08) rotate(-1deg);}
+.product-img img{transition:transform .6s cubic-bezier(.2,.8,.2,1);}
+.feature-icon{animation:floatY 3.5s ease-in-out infinite;}
+.offer-badge{background:linear-gradient(135deg,var(--red),var(--rose));}
+.btn-primary{background:linear-gradient(110deg,var(--gold) 30%,#fff3d6 50%,var(--gold) 70%);background-size:200% 100%;animation:shimmer 4s linear infinite;}
+/* WEIGHT SELECTOR */
+.weight-row{display:flex;gap:8px;margin-bottom:14px;flex-wrap:wrap;}
+.weight-btn{
+  flex:1;min-width:60px;padding:8px 10px;border:2px solid #f0e6dc;background:#fff;
+  border-radius:10px;cursor:pointer;font-weight:600;font-size:.82rem;color:var(--brown-soft);
+  transition:var(--transition);font-family:inherit;
+}
+.weight-btn:hover{border-color:var(--gold);color:var(--brown);}
+.weight-btn.active{
+  background:linear-gradient(135deg,var(--gold),var(--gold-deep));
+  border-color:transparent;color:#fff;
+  box-shadow:0 6px 16px rgba(255,140,0,.4);transform:translateY(-2px);
+}
+.price{transition:all .3s ease;}
+.price.bump{animation:bumpPrice .35s ease;}
+@keyframes bumpPrice{0%{transform:scale(1)}50%{transform:scale(1.18);color:var(--pink)}100%{transform:scale(1)}}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <div class="container nav-wrap">
+    <a href="#home" class="logo">🍬 Fresh <span>Sweets</span></a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#home">Home</a></li>
+      <li><a href="#products">Products</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="cart-btn" onclick="openCart()">🛒<span class="cart-count" id="cartCount">0</span></button>
+      <button class="hamburger" id="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <span class="hero-float">🍬</span>
+  <span class="hero-float">🍯</span>
+  <span class="hero-float">🧁</span>
+  <span class="hero-float">✨</span>
+  <div class="container hero-content">
+    <h1>Taste the Tradition <span>Sweetness in Every Bite</span></h1>
+    <p>Delicious homemade Indian sweets, handcrafted with pure ghee and love — delivered fresh to your doorstep.</p>
+    <div class="hero-btns">
+      <button class="btn btn-primary ripple-btn" onclick="scrollTo2('products')">Shop Now →</button>
+      <button class="btn btn-outline ripple-btn" onclick="scrollTo2('about')">Our Story</button>
+    </div>
+  </div>
+  <div class="offer-badge">Free Delivery Above ₹999</div>
+</section>
+
+<!-- FEATURES -->
+<section class="features">
+  <div class="container features-grid">
+    <div class="feature" data-aos="fade-up"><div class="feature-icon">🚚</div><h4>Free Delivery</h4><p>On orders above ₹999</p></div>
+    <div class="feature" data-aos="fade-up" data-aos-delay="100"><div class="feature-icon">🌿</div><h4>100% Pure Ghee</h4><p>Authentic homemade taste</p></div>
+    <div class="feature" data-aos="fade-up" data-aos-delay="200"><div class="feature-icon">✨</div><h4>Fresh Daily</h4><p>Made fresh, never stored</p></div>
+    <div class="feature" data-aos="fade-up" data-aos-delay="300"><div class="feature-icon">💝</div><h4>Gift Packaging</h4><p>Perfect for festivals</p></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="section" id="products">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow">Our Collection</span>
+      <h2>Sweet Delicacies</h2>
+      <p>Handpicked traditional sweets crafted with love and the finest ingredients.</p>
+    </div>
+    <div class="filters" data-aos="fade-up">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="milk">Milk Sweets</button>
+      <button class="filter-btn" data-filter="dry">Dry Fruits</button>
+      <button class="filter-btn" data-filter="festival">Festival Specials</button>
+    </div>
+    <div class="products" id="productsGrid"></div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section" id="about" style="background:#fff;">
+  <div class="container about-grid">
+    <div class="about-img" data-aos="fade-right">
+      <img src="https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=900&q=80" alt="Our sweets" loading="lazy"/>
+    </div>
+    <div class="about-text" data-aos="fade-left">
+      <span class="eyebrow" style="color:var(--red);font-weight:600;letter-spacing:3px;text-transform:uppercase;font-size:.85rem;">Our Story</span>
+      <h2>A Sweet Legacy Since Generations</h2>
+      <p>At Fresh Sweets, we craft every sweet with the same love and tradition passed down through generations. Pure ingredients, authentic recipes, unforgettable taste.</p>
+      <p>From classic milk-based delights to royal dry-fruit creations, every bite is a celebration of India's rich culinary heritage.</p>
+      <button class="btn btn-primary ripple-btn" onclick="scrollTo2('products')">Explore Sweets</button>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="section testimonials">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow">Loved By Many</span>
+      <h2>What Our Customers Say</h2>
+    </div>
+    <div class="t-grid">
+      <div class="t-card" data-aos="zoom-in">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"The kaju katli melts in your mouth! Absolutely the best sweets I've ordered online. Highly recommended for festivals."</p>
+        <div class="t-user"><img src="https://i.pravatar.cc/100?img=47" alt="Priya"/><div><h5>Priya Sharma</h5><span>Hyderabad</span></div></div>
+      </div>
+      <div class="t-card" data-aos="zoom-in" data-aos-delay="100">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"Fresh, authentic and packed beautifully. My family loved the gulab jamuns — they tasted just like grandma's recipe!"</p>
+        <div class="t-user"><img src="https://i.pravatar.cc/100?img=12" alt="Rahul"/><div><h5>Rahul Verma</h5><span>Bangalore</span></div></div>
+      </div>
+      <div class="t-card" data-aos="zoom-in" data-aos-delay="200">
+        <div class="stars">★★★★★</div>
+        <p class="t-text">"Ordered for Diwali and everyone was impressed. Premium quality, fast delivery, and amazing flavors. Will order again!"</p>
+        <div class="t-user"><img src="https://i.pravatar.cc/100?img=32" alt="Anita"/><div><h5>Anita Reddy</h5><span>Chennai</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta" data-aos="zoom-in">
+  <div class="container">
+    <h2>Gift Sweet Happiness</h2>
+    <p>Make every occasion memorable with our premium gift hampers.</p>
+    <button class="btn btn-primary ripple-btn" onclick="scrollTo2('products')">Order Now</button>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="section" id="contact">
+  <div class="container">
+    <div class="section-head" data-aos="fade-up">
+      <span class="eyebrow">Get In Touch</span>
+      <h2>We'd Love To Hear From You</h2>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info" data-aos="fade-right">
+        <h3>Contact Information</h3>
+        <p>📞 <strong>Sai</strong> — 9573842155</p>
+        <p>💬 WhatsApp orders 24/7</p>
+        <p>📍 Hyderabad, India</p>
+        <p>🕐 Open: 9 AM – 9 PM Daily</p>
+        <br>
+        <a href="https://wa.me/919573842155" target="_blank" class="btn btn-primary ripple-btn" style="margin-top:10px;">Chat on WhatsApp</a>
+      </div>
+      <div class="contact-form" data-aos="fade-left">
+        <div class="field"><label>Your Name</label><input type="text" placeholder="Enter your name"/></div>
+        <div class="field"><label>Phone</label><input type="tel" placeholder="Phone number"/></div>
+        <div class="field"><label>Message</label><textarea rows="4" placeholder="How can we help?"></textarea></div>
+        <button class="btn btn-primary ripple-btn" style="width:100%;justify-content:center;" onclick="sendInquiry()">Send Message</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container foot-grid" data-aos="fade-up">
+    <div>
+      <h4>🍬 Fresh Sweets</h4>
+      <p>Authentic homemade Indian sweets, crafted with tradition and delivered with love. Made fresh, always.</p>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <a href="#home">Home</a>
+      <a href="#products">Products</a>
+      <a href="#about">About</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <p>Sai</p>
+      <p>📞 9573842155</p>
+      <p>💬 WhatsApp Available</p>
+    </div>
+  </div>
+  <div class="container foot-bottom">© 2025 Fresh Sweets. Crafted with ❤️ in India.</div>
+</footer>
+
+<!-- WA FLOAT -->
+<a href="https://wa.me/919573842155" target="_blank" class="wa-float" title="Chat on WhatsApp">💬</a>
+
+<!-- CART MODAL -->
+<div class="modal-overlay" id="cartModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Your Cart 🛒</h3><button class="close-btn" onclick="closeCart()">✕</button></div>
+    <div id="cartItems"></div>
+    <div class="cart-total" id="cartTotalRow" style="display:none;"><span>Total:</span><span id="cartTotal">₹0</span></div>
+    <button class="btn btn-primary ripple-btn" id="checkoutBtn" style="width:100%;justify-content:center;margin-top:14px;display:none;" onclick="openCheckout()">Proceed to Checkout</button>
+  </div>
+</div>
+
+<!-- CHECKOUT MODAL -->
+<div class="modal-overlay" id="checkoutModal">
+  <div class="modal">
+    <div class="modal-head"><h3>Checkout 📋</h3><button class="close-btn" onclick="closeCheckout()">✕</button></div>
+    <div class="field"><label>Full Name *</label><input type="text" id="cName" placeholder="Your name"/></div>
+    <div class="field"><label>Phone Number *</label><input type="tel" id="cPhone" placeholder="10-digit mobile"/></div>
+    <div class="field"><label>Delivery Address *</label><textarea id="cAddress" rows="3" placeholder="Full address with pincode"></textarea></div>
+    <div class="field"><label>Payment Method *</label>
+      <select id="cPayment" onchange="checkPayment(this)">
+        <option value="COD">💵 Cash on Delivery (COD)</option>
+        <option value="UPI">📱 UPI Payment — Currently Unavailable</option>
+      </select>
+      <div class="upi-notice" id="upiNotice">⚠️ UPI is temporarily unavailable. Please select Cash on Delivery.</div>
+    </div>
+    <button class="btn btn-primary ripple-btn" style="width:100%;justify-content:center;margin-top:10px;" onclick="placeOrder()">Place Order via WhatsApp</button>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"><span id="toastMsg"></span></div>
+
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+<script>
+AOS.init({duration:800,once:true,offset:80});
+
+// PRODUCTS DATA
+const FALLBACK_IMG = 'https://images.unsplash.com/photo-1558636508-e0db3814bd1d?auto=format&fit=crop&w=600&q=80';
+const products = [
+  {id:1,name:'Kaju Katli',cat:'dry',catLabel:'Dry Fruits',price:650,desc:'Diamond-shaped cashew delicacy with silver leaf.',img:'https://images.unsplash.com/photo-1631788012442-d68db64517f0?auto=format&fit=crop&w=600&q=80'},
+  {id:2,name:'Gulab Jamun',cat:'milk',catLabel:'Milk Sweets',price:350,desc:'Soft milk dumplings soaked in rose-cardamom syrup.',img:'https://images.unsplash.com/photo-1601303516534-bf9131742352?auto=format&fit=crop&w=600&q=80'},
+  {id:3,name:'Rasmalai',cat:'milk',catLabel:'Milk Sweets',price:450,desc:'Creamy cottage cheese discs in saffron milk.',img:'https://images.unsplash.com/photo-1605197181103-9bda5cccc8d2?auto=format&fit=crop&w=600&q=80'},
+  {id:4,name:'Motichoor Ladoo',cat:'festival',catLabel:'Festival Special',price:400,desc:'Tiny gram-flour pearls bound in pure ghee.',img:'https://images.unsplash.com/photo-1605478371310-a9f1e96b4ff4?auto=format&fit=crop&w=600&q=80'},
+  {id:5,name:'Badam Burfi',cat:'dry',catLabel:'Dry Fruits',price:700,desc:'Rich almond fudge with cardamom aroma.',img:'https://images.unsplash.com/photo-1606312619070-d48b4c652a52?auto=format&fit=crop&w=600&q=80'},
+  {id:6,name:'Soan Papdi',cat:'festival',catLabel:'Festival Special',price:300,desc:'Flaky, melt-in-mouth festive favourite.',img:'https://images.unsplash.com/photo-1589119908995-c6837fa14848?auto=format&fit=crop&w=600&q=80'},
+  {id:7,name:'Mysore Pak',cat:'milk',catLabel:'Milk Sweets',price:500,desc:'South Indian classic, rich in ghee and besan.',img:'https://images.unsplash.com/photo-1590080875515-8a3a8dc5735e?auto=format&fit=crop&w=600&q=80'},
+  {id:8,name:'Pista Roll',cat:'dry',catLabel:'Dry Fruits',price:850,desc:'Premium pistachio rolls with khoya filling.',img:'https://images.unsplash.com/photo-1571877227200-a0d98ea607e9?auto=format&fit=crop&w=600&q=80'},
+];
+
+let cart = [];
+let quantities = {};
+let weights = {};
+const WEIGHTS = [
+  {label:'250g', mult:0.5},
+  {label:'500g', mult:1},
+  {label:'1 Kg', mult:1.9},
+];
+products.forEach(p => { quantities[p.id] = 1; weights[p.id] = 1; }); // default 500g
+
+const grid = document.getElementById('productsGrid');
+function renderProducts(filter='all'){
+  grid.style.opacity = 0;
+  setTimeout(()=>{
+    grid.innerHTML = '';
+    const list = filter==='all'?products:products.filter(p=>p.cat===filter);
+    list.forEach((p,i)=>{
+      const card = document.createElement('div');
+      card.className='product';
+      card.setAttribute('data-aos','fade-up');
+      card.setAttribute('data-aos-delay', (i%4)*80);
+      const wIdx = weights[p.id];
+      const curPrice = Math.round(p.price * WEIGHTS[wIdx].mult);
+      card.innerHTML=`
+        <div class="product-img">
+          <span class="tag">${p.catLabel}</span>
+          <img src="${p.img}" alt="${p.name}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK_IMG;"/>
+        </div>
+        <div class="product-body">
+          <h3>${p.name}</h3>
+          <p class="desc">${p.desc}</p>
+          <div class="weight-row">
+            ${WEIGHTS.map((w,wi)=>`<button class="weight-btn ${wi===wIdx?'active':''}" onclick="setWeight(${p.id},${wi})">${w.label}</button>`).join('')}
+          </div>
+          <div class="price-row">
+            <span class="price" id="p-${p.id}">₹${curPrice}</span>
+            <div class="qty">
+              <button onclick="changeQty(${p.id},-1)">−</button>
+              <span id="q-${p.id}">${quantities[p.id]}</span>
+              <button onclick="changeQty(${p.id},1)">+</button>
+            </div>
+          </div>
+          <button class="add-btn ripple-btn" onclick="addToCart(${p.id})">Add to Cart</button>
+        </div>`;
+      grid.appendChild(card);
+    });
+    grid.style.opacity = 1;
+    AOS.refresh();
+  },200);
+}
+renderProducts();
+
+function setWeight(id, wi){
+  weights[id] = wi;
+  const p = products.find(x=>x.id===id);
+  const priceEl = document.getElementById('p-'+id);
+  priceEl.textContent = '₹' + Math.round(p.price * WEIGHTS[wi].mult);
+  priceEl.classList.remove('bump'); void priceEl.offsetWidth; priceEl.classList.add('bump');
+  // toggle active class
+  const btns = priceEl.closest('.product-body').querySelectorAll('.weight-btn');
+  btns.forEach((b,idx)=>b.classList.toggle('active', idx===wi));
+}
+
+function changeQty(id,delta){
+  quantities[id] = Math.max(1, quantities[id]+delta);
+  document.getElementById('q-'+id).textContent = quantities[id];
+}
+
+function addToCart(id){
+  const p = products.find(x=>x.id===id);
+  const w = WEIGHTS[weights[id]];
+  const unitPrice = Math.round(p.price * w.mult);
+  const key = id + '-' + weights[id];
+  const existing = cart.find(x=>x.key===key);
+  if(existing) existing.qty += quantities[id];
+  else cart.push({key, id:p.id, name:p.name, img:p.img, weight:w.label, price:unitPrice, qty:quantities[id]});
+  updateCart();
+  showToast(`${p.name} (${w.label}) added to cart! 🍬`);
+}
+
+function updateCart(){
+  document.getElementById('cartCount').textContent = cart.reduce((s,i)=>s+i.qty,0);
+  const wrap = document.getElementById('cartItems');
+  if(cart.length===0){
+    wrap.innerHTML='<div class="empty-cart">Your cart is empty 🛒<br><small>Add some delicious sweets!</small></div>';
+    document.getElementById('cartTotalRow').style.display='none';
+    document.getElementById('checkoutBtn').style.display='none';
+    return;
+  }
+  wrap.innerHTML = cart.map(i=>`
+    <div class="cart-item">
+      <img src="${i.img}" alt="${i.name}" onerror="this.onerror=null;this.src=FALLBACK_IMG;"/>
+      <div class="cart-item-info">
+        <h5>${i.name} <small style="color:var(--gold-deep);font-weight:600;">(${i.weight})</small></h5>
+        <small>Qty: ${i.qty} × ₹${i.price}</small>
+      </div>
+      <div style="text-align:right;">
+        <div class="cart-item-price">₹${i.qty*i.price}</div>
+        <button class="remove-x" onclick="removeItem('${i.key}')">✕</button>
+      </div>
+    </div>`).join('');
+  const total = cart.reduce((s,i)=>s+i.qty*i.price,0);
+  document.getElementById('cartTotal').textContent = '₹'+total;
+  document.getElementById('cartTotalRow').style.display='flex';
+  document.getElementById('checkoutBtn').style.display='inline-flex';
+}
+
+function removeItem(key){cart=cart.filter(i=>i.key!==key);updateCart();}
+
+function openCart(){updateCart();document.getElementById('cartModal').classList.add('active');}
+function closeCart(){document.getElementById('cartModal').classList.remove('active');}
+function openCheckout(){
+  if(cart.length===0){showToast('Cart is empty!',true);return;}
+  closeCart();
+  document.getElementById('checkoutModal').classList.add('active');
+}
+function closeCheckout(){document.getElementById('checkoutModal').classList.remove('active');}
+
+function placeOrder(){
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const address = document.getElementById('cAddress').value.trim();
+  const payment = document.getElementById('cPayment').value;
+
+  if(!name||!phone||!address){showToast('Please fill all required fields',true);return;}
+  if(!/^\d{10}$/.test(phone)){showToast('Enter a valid 10-digit phone',true);return;}
+  if(payment==='UPI'){showToast('UPI currently unavailable. Please choose Cash on Delivery.',true);return;}
+
+  const total = cart.reduce((s,i)=>s+i.qty*i.price,0);
+  const itemsTxt = cart.map(i=>`• ${i.name} (${i.weight}) × ${i.qty} = ₹${i.qty*i.price}`).join('%0A');
+  const msg = `🍬 *NEW ORDER - Fresh Sweets*%0A%0A*Items:*%0A${itemsTxt}%0A%0A*Total: ₹${total}*%0A%0A*Customer:* ${name}%0A*Phone:* ${phone}%0A*Address:* ${address}%0A*Payment:* ${payment}%0A%0AThank you! 🙏`;
+  window.open(`https://wa.me/919573842155?text=${msg}`,'_blank');
+  cart=[];updateCart();closeCheckout();
+  showToast('Order sent via WhatsApp! 🎉');
+}
+
+function sendInquiry(){showToast('Thank you! We will reach out soon.');}
+function checkPayment(sel){
+  const n = document.getElementById('upiNotice');
+  if(sel.value==='UPI'){n.classList.remove('show');void n.offsetWidth;n.classList.add('show');showToast('UPI is currently unavailable',true);}
+  else{n.classList.remove('show');}
+}
+
+// FILTERS
+document.querySelectorAll('.filter-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('.filter-btn').forEach(x=>x.classList.remove('active'));
+    b.classList.add('active');
+    renderProducts(b.dataset.filter);
+  });
+});
+
+// NAVBAR SCROLL
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>50);
+});
+
+// MENU
+function toggleMenu(){
+  document.getElementById('navLinks').classList.toggle('open');
+  document.getElementById('hamburger').classList.toggle('active');
+}
+document.querySelectorAll('.nav-links a').forEach(a=>a.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('open');
+  document.getElementById('hamburger').classList.remove('active');
+}));
+
+function scrollTo2(id){document.getElementById(id).scrollIntoView({behavior:'smooth'});}
+
+// TOAST
+let toastTimer;
+function showToast(msg,error=false){
+  const t = document.getElementById('toast');
+  document.getElementById('toastMsg').textContent = msg;
+  t.classList.toggle('error',error);
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'),3000);
+}
+
+// RIPPLE
+document.addEventListener('click',e=>{
+  const btn = e.target.closest('.ripple-btn');
+  if(!btn) return;
+  const r = document.createElement('span');
+  const rect = btn.getBoundingClientRect();
+  const size = Math.max(rect.width,rect.height);
+  r.className='ripple';
+  r.style.width=r.style.height=size+'px';
+  r.style.left=(e.clientX-rect.left-size/2)+'px';
+  r.style.top=(e.clientY-rect.top-size/2)+'px';
+  btn.appendChild(r);
+  setTimeout(()=>r.remove(),600);
+});
+
+// Close modal on overlay click
+document.querySelectorAll('.modal-overlay').forEach(m=>{
+  m.addEventListener('click',e=>{if(e.target===m)m.classList.remove('active');});
+});
+</script>
+</body>
+</html>
